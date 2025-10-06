@@ -1,0 +1,26 @@
+---
+const { productId } = Astro.props;
+
+// Server-side data fetching
+const response = await fetch(`http://localhost:3001/api/reviews/${productId}`);
+const reviews = await response.json();
+---
+
+<div class="space-y-6">
+  {reviews.map((review: any) => (
+    <div class="border border-border rounded-lg p-4 bg-card">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-semibold text-foreground">{review.author}</span>
+        <span class="text-sm text-muted-foreground">
+          {new Date(review.date).toLocaleDateString()}
+        </span>
+      </div>
+      <div class="flex items-center mb-2">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <span class={i < review.rating ? 'text-yellow-500' : 'text-gray-300'}>★</span>
+        ))}
+      </div>
+      <p class="text-muted-foreground">{review.comment}</p>
+    </div>
+  ))}
+</div>

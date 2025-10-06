@@ -1,0 +1,30 @@
+{
+  "name": "remix-shop",
+  "version": "1.0.0",
+  "private": true,
+  "sideEffects": false,
+  "type": "module",
+  "scripts": {
+    "dev": "remix vite:dev",
+    "build": "remix vite:build",
+    "start": "remix-serve ./build/server/index.js"
+  },
+  "dependencies": {
+    "@remix-run/node": "^2.15.3",
+    "@remix-run/react": "^2.15.3",
+    "@remix-run/serve": "^2.15.3",
+    "isbot": "^4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-scan": "^0.4.3",
+    "web-vitals": "^5.1.0"
+  },
+  "devDependencies": {
+    "@remix-run/dev": "^2.15.3",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "rollup-plugin-visualizer": "^6.0.3",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11"
+  }
+}
